@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Sudoku</h1>
+      <div class="controls" id="controls">
+        <div class="theme game-over-disable">
+          <label>Theme</label>
+          <select id="theme">
+          </select>
+        </div>
+        <div class="difficulty">
+          <label>Difficulty</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+            <option value="master">Master</option>
+            <option value="extreme">Extreme</option>
+          </select>
+        </div>
+        <button id="notes-toggle" class="btn btn-secondary game-over-disable" title="Toggle pencil marks mode">Notes</button>
+        <button id="new-game" class="btn btn-primary">New Game</button>
+        <button id="check" class="btn btn-secondary game-over-disable">Check</button>
+        <button id="hint" class="btn btn-secondary game-over-disable" title="Get a hint for one move">Hint</button>
+        <button id="undo-btn" class="btn btn-secondary game-over-disable" title="Undo last action (Ctrl+Z)">Undo</button>
+        <div class="mistakes game-over-disable">
+          <span id="mistakes-display">0</span>/3
+        </div>
+        <div class="timer game-over-disable">
+          <span id="timer-display">0:00</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-area">
+      <div class="sudoku-container">
+        <div id="sudoku-grid" class="sudoku-grid game-over-disable"></div>
+        <div class="number-pad" id="number-pad">
+          <button class="num-btn game-over-disable" data-num="1">1</button>
+          <button class="num-btn game-over-disable" data-num="2">2</button>
+          <button class="num-btn game-over-disable" data-num="3">3</button>
+          <button class="num-btn game-over-disable" data-num="4">4</button>
+          <button class="num-btn game-over-disable" data-num="5">5</button>
+          <button class="num-btn game-over-disable" data-num="6">6</button>
+          <button class="num-btn game-over-disable" data-num="7">7</button>
+          <button class="num-btn game-over-disable" data-num="8">8</button>
+          <button class="num-btn game-over-disable" data-num="9">9</button>
+          <button class="num-btn clear game-over-disable" data-num="0">Clear</button>
+        </div>
+      </div>
+    </main>
+
+    <div id="message" class="message hidden"></div>
+  </div>
+
+  <script src="sudoku.js"></script>
+</body>
+</html>

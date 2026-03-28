@@ -1,0 +1,414 @@
+:root {
+  --bg-primary: #1a1b26;
+  --bg-secondary: #24283b;
+  --bg-cell: #414868;
+  --bg-cell-hover: #565f89;
+  --bg-fixed: #2d3047;
+  --text-primary: #c0caf5;
+  --text-muted: #9aa5ce;
+  --accent: #7aa2f7;
+  --accent-hover: #89b4fa;
+  --success: #9ece6a;
+  --error: #f7768e;
+  --border: #3b4261;
+  --border-strong: #7aa2f7;
+  --cell-border: rgba(255, 255, 255, 0.15);
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.app {
+  max-width: 520px;
+  width: 100%;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.theme,
+.difficulty {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.difficulty label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+select {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-secondary.active {
+  background: var(--accent);
+  color: var(--bg-primary);
+  border-color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+body.game-over .game-over-disable {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+body.game-over .game-over-disable.btn,
+body.game-over .game-over-disable.num-btn {
+  cursor: not-allowed;
+}
+
+body.game-over .sudoku-grid.game-over-disable {
+  opacity: 0.6;
+}
+
+.mistakes {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.mistakes.mistakes-warn {
+  color: var(--error);
+}
+
+.timer {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-width: 4ch;
+}
+
+.game-area {
+  display: flex;
+  justify-content: center;
+}
+
+.sudoku-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0;
+  background: var(--cell-border);
+  border: 3px solid var(--border-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px var(--shadow);
+}
+
+.cell {
+  width: clamp(32px, 5vw, 48px);
+  height: clamp(32px, 5vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 600;
+  background: var(--bg-cell);
+  border: 1px solid var(--cell-border);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  user-select: none;
+}
+
+.cell:hover {
+  background: var(--bg-cell-hover);
+}
+
+.cell.fixed {
+  background: var(--bg-fixed);
+  color: var(--text-primary);
+  cursor: default;
+}
+
+.cell.fixed:hover {
+  background: var(--bg-fixed);
+}
+
+.cell.selected {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+.cell.selected:hover {
+  background: var(--accent-hover);
+}
+
+.cell.highlighted {
+  background: var(--bg-cell-hover);
+}
+
+.cell.error {
+  background: rgba(247, 118, 142, 0.4) !important;
+  color: var(--error);
+}
+
+.cell.same-number {
+  background: rgba(122, 162, 247, 0.3);
+}
+
+.cell.hint-blink {
+  animation: hint-blink 1s ease-in-out infinite;
+}
+
+.cell.hint-cell {
+  animation: hint-cell 1s ease-in-out infinite;
+  box-shadow: 0 0 0 3px var(--error), 0 0 16px var(--error) !important;
+  background: rgba(247, 118, 142, 0.5) !important;
+}
+
+.cell.hint-cell.selected,
+.cell.hint-cell.highlighted,
+.cell.hint-cell.same-number {
+  background: rgba(247, 118, 142, 0.6) !important;
+}
+
+@keyframes hint-blink {
+  0%, 100% { background: var(--bg-cell); }
+  50% { background: rgba(122, 162, 247, 0.5); }
+}
+
+@keyframes hint-cell {
+  0%, 100% { box-shadow: 0 0 0 3px var(--error), 0 0 16px var(--error) !important; }
+  50% { box-shadow: 0 0 0 5px var(--error), 0 0 24px var(--error) !important; }
+}
+
+/* Pencil marks / notes - 3x3 grid so up to 9 numbers fit */
+.cell-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  padding: 1px;
+  gap: 0;
+  position: absolute;
+  inset: 0;
+}
+
+.cell .note-digit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(7px, 1.5vw, 10px);
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.cell .note-digit.note-digit-error {
+  color: var(--error);
+}
+
+.cell:has(.cell-notes) {
+  position: relative;
+}
+
+/* 3x3 box borders - solid lines separating each 9-cell sub-grid */
+/* Vertical solid lines after columns 2, 5, 8 */
+.cell:nth-child(3n) {
+  border-right: 3px solid var(--border-strong);
+}
+
+.cell:nth-child(9n) {
+  border-right: 3px solid var(--border-strong);
+}
+
+/* Horizontal solid lines after rows 2, 5, 8 */
+.cell:nth-child(n+19):nth-child(-n+27),
+.cell:nth-child(n+46):nth-child(-n+54),
+.cell:nth-child(n+73):nth-child(-n+81) {
+  border-bottom: 3px solid var(--border-strong);
+}
+
+.number-pad {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.num-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.num-btn:hover {
+  background: var(--bg-cell-hover);
+  border-color: var(--accent);
+  transform: scale(1.05);
+}
+
+.num-btn.clear {
+  flex: 1;
+  min-width: 48px;
+  font-size: 0.75rem;
+}
+
+.message {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  z-index: 100;
+  animation: slideUp 0.3s ease;
+}
+
+.message.success {
+  background: var(--success);
+  color: var(--bg-primary);
+}
+
+.message.error {
+  background: var(--error);
+  color: var(--bg-primary);
+}
+
+.message.hidden {
+  display: none;
+}
+
+.message.hint {
+  max-width: 90vw;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.4;
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .cell {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+}
